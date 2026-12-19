@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run semiconductor_flows workflow",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"semiconductor_flows.py"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
