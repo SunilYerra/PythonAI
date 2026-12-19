@@ -2,14 +2,14 @@
 
 This example uses four LangGraph nodes:
 
-`Researcher -> Analyst -> Critic -> Report`
+`Researcher -> Analyst -> Human Reviewer -> Report`
 
 ```mermaid
 flowchart TD
     Start([Start: sourcing question]) --> Researcher["Researcher: collect and summarize evidence"]
     Researcher --> Analyst["Analyst: assess risks and sourcing strategy"]
-    Analyst --> Critic["Critic: review analysis"]
-    Critic --> Approved{Approved?}
+    Analyst --> HumanReviewer["Human reviewer: review analysis"]
+    HumanReviewer --> Approved{Approved?}
     Approved -->|Yes| Report["Report: create client report"]
     Report --> End([End])
     Approved -->|No| Revise{Revisions remaining?}
@@ -25,9 +25,10 @@ flowchart TD
 ```
 
 The researcher searches for current evidence and summarizes it with source URLs.
-The critic either approves the analysis or sends specific feedback to the analyst.
-The analyst gets up to two revisions after the initial draft. If the critic still
-rejects it, the workflow exits with an error and does not produce a client report.
+After each draft, the workflow displays the analysis and asks a human to approve it
+or request revisions with feedback. The analyst gets up to two revisions after the
+initial draft. If the human reviewer still rejects it, the workflow exits with an
+error and does not produce a client report.
 
 ## Run (PowerShell)
 
